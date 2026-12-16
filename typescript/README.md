@@ -9,6 +9,7 @@ Cloudflare Workers). No dependencies at runtime; Web Crypto and standard `Reques
 | `src/webhook-signature.ts` | HMAC-SHA256 webhook verification on the raw body, replay window, constant-time compare, secret rotation |
 | `src/guardrail-pipeline.ts` | Typed guardrail verdicts (`allow` / `review` / `block`) and a composer that fails closed and keeps a text-free audit trace |
 | `src/rate-limiter.ts` | Fixed-window limiter with bounded memory |
+| `src/pg-tenant.ts` | Postgres access under row-level security: transaction-local tenant setting, parameterized `sql` tag, rollback and serialization retry, typed repository |
 
 ## Run
 
@@ -23,5 +24,5 @@ npx tsc -p typescript && node --test "typescript/dist/test/*.test.js"
 Or from the repo root after `npm install`: `npm run typecheck` and `npm run test:ts`.
 
 ```text
-19 tests, 19 pass (Node 22, TypeScript strict mode, noUncheckedIndexedAccess, exactOptionalPropertyTypes)
+25 tests, 25 pass (Node 22, TypeScript strict mode, noUncheckedIndexedAccess, exactOptionalPropertyTypes)
 ```
