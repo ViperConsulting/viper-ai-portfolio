@@ -1,0 +1,57 @@
+{
+  "name": "Lead intake demo (sanitized sample)",
+  "meta": {
+    "note": "Written fresh as a generic sample in n8n's export format. Not a copy of any production workflow. All endpoints are environment variables; credentials are referenced by name only and hold no values.",
+    "templateCredsSetupCompleted": false
+  },
+  "settings": { "executionOrder": "v1", "saveDataErrorExecution": "all", "saveDataSuccessExecution": "none", "errorWorkflow": "ERROR_WORKFLOW_ID_PLACEHOLDER" },
+  "nodes": [
+    {
+      "id": "n1", "name": "Webhook: new lead", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0],
+      "parameters": { "httpMethod": "POST", "path": "lead-intake-demo", "authentication": "headerAuth", "responseMode": "responseNode", "options": { "rawBody": false } },
+      "credentials": { "httpHeaderAuth": { "name": "Lead intake shared secret (set in n8n, never in this file)" } }
+    },
+    {
+      "id": "n2", "name": "Validate and screen", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [240, 0],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "// Allow-list fields, cap lengths, screen for instruction-like text, never pass raw input to a model.\nconst MAX = { name: 80, email: 120, phone: 30, message: 1000, source: 40 };\nconst INJECT = /(ignore|disregard|forget|override)\\b.{0,40}\\b(instructions?|rules?|prompts?)|system prompt|you are now|jailbreak/i;\nconst out = [];\nfor (const item of $input.all()) {\n  const b = item.json.body || {};\n  const lead = {};\n  for (const [k, max] of Object.entries(MAX)) lead[k] = String(b[k] ?? '').replace(/[\\u0000-\\u001f<>]/g, ' ').trim().slice(0, max);\n  const errors = [];\n  if (!lead.name) errors.push('name');\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(lead.email)) errors.push('email');\n  const flagged = Object.values(lead).some((v) => INJECT.test(v));\n  out.push({ json: { ...lead, valid: errors.length === 0, errors, flagged, receivedAt: new Date().toISOString() } });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "n3", "name": "Valid?", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [480, 0],
+      "parameters": { "conditions": { "combinator": "and", "conditions": [ { "leftValue": "={{ $json.valid }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true" } } ] } }
+    },
+    {
+      "id": "n4", "name": "Log lead (Postgres)", "type": "n8n-nodes-base.postgres", "typeVersion": 2, "position": [720, -120],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO app.leads (tenant_id, name, email, phone, message, source, flagged) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id",
+        "options": { "queryReplacement": "={{ [$env.DEMO_TENANT_ID, $json.name, $json.email, $json.phone, $json.message, $json.source, $json.flagged] }}" }
+      },
+      "credentials": { "postgres": { "name": "Demo Postgres (set in n8n)" } }
+    },
+    {
+      "id": "n5", "name": "Notify staff (no PII in the alert)", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [960, -120],
+      "parameters": {
+        "method": "POST", "url": "={{ $env.NOTIFY_WEBHOOK_URL }}", "sendBody": true, "contentType": "json",
+        "jsonBody": "={{ { text: 'New lead #' + $json.id + ($('Validate and screen').item.json.flagged ? ' (flagged for human review)' : '') } }}"
+      }
+    },
+    {
+      "id": "n6", "name": "Respond 202", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1, "position": [1200, -120],
+      "parameters": { "respondWith": "json", "responseBody": "={{ { ok: true } }}", "options": { "responseCode": 202 } }
+    },
+    {
+      "id": "n7", "name": "Respond 400", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1, "position": [720, 120],
+      "parameters": { "respondWith": "json", "responseBody": "={{ { ok: false, errors: $json.errors } }}", "options": { "responseCode": 400 } }
+    }
+  ],
+  "connections": {
+    "Webhook: new lead": { "main": [[{ "node": "Validate and screen", "type": "main", "index": 0 }]] },
+    "Validate and screen": { "main": [[{ "node": "Valid?", "type": "main", "index": 0 }]] },
+    "Valid?": { "main": [[{ "node": "Log lead (Postgres)", "type": "main", "index": 0 }], [{ "node": "Respond 400", "type": "main", "index": 0 }]] },
+    "Log lead (Postgres)": { "main": [[{ "node": "Notify staff (no PII in the alert)", "type": "main", "index": 0 }]] },
+    "Notify staff (no PII in the alert)": { "main": [[{ "node": "Respond 202", "type": "main", "index": 0 }]] }
+  }
+}
