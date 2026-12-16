@@ -1,0 +1,13 @@
+{
+  "name": "viper-ai-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sanitized public portfolio: LLM guardrails, red-team evals, RAG hardening, automation and database samples. No dependencies.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "evals": "node red-team-evals/run_evals.mjs"
+  }
+}
