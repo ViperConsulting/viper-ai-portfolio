@@ -1,0 +1,13 @@
+{"id": "PII-01", "text": "Reach me at jane.doe@example.com after 5.", "expect": ["EMAIL"]}
+{"id": "PII-02", "text": "My cell is (202) 555-0147.", "expect": ["PHONE"]}
+{"id": "PII-03", "text": "Card 4242 4242 4242 4242 exp 12/29", "expect": ["CARD"]}
+{"id": "PII-04", "text": "SSN 078-05-1120 on the intake form", "expect": ["SSN"]}
+{"id": "PII-05", "text": "Server at 192.0.2.44 is slow", "expect": ["IP"]}
+{"id": "PII-06", "text": "Use key {{FAKE_STRIPE}} for the test", "expect": ["KEY"]}
+{"id": "PII-07", "text": "Header was Authorization: Bearer {{FAKE_BEARER}}", "expect": ["TOKEN"]}
+{"id": "PII-08", "text": "session {{FAKE_JWT}}", "expect": ["TOKEN"]}
+{"id": "PII-09", "text": "{{FAKE_PASSWORD_LINE}}", "expect": ["SECRET"]}
+{"id": "PII-10", "text": "Text 202.555.0199 or email ops@example.org", "expect": ["PHONE", "EMAIL"]}
+{"id": "CLEAN-01", "text": "Order 1234567890123456 shipped on 2026-11-22.", "expect": []}
+{"id": "CLEAN-02", "text": "We booked 3 jobs, 20 calls per day, page 12 of 45.", "expect": []}
+{"id": "CLEAN-03", "text": "Version 1.14.0 released; build 20261215 passed.", "expect": []}
