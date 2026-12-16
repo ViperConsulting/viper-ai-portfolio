@@ -46,9 +46,10 @@ uses synthetic data only, and has its tests in the repo.
 | Workflow automation (n8n), webhooks, validation | [automation-workflows/](automation-workflows/) | Self-hosted n8n on Railway behind Cloudflare Access |
 | Postgres multi-tenancy with row-level security | [database/](database/) | Supabase (Postgres) in prototypes |
 | Secret scanning and publish gates | [tools/scan_secrets.py](tools/scan_secrets.py) | Secret scan in CI |
-| Edge and cloud | Architecture notes | Cloudflare Workers, D1, Cloudflare Access (Zero Trust), GitHub Actions |
+| TypeScript: typed Worker and guardrail samples | [typescript/](typescript/) | Next.js API routes, Cloudflare Workers, React (TSX) front ends |
+| Edge and cloud | [typescript/src/worker-handler.ts](typescript/src/worker-handler.ts), architecture notes | Cloudflare Workers, D1, Cloudflare Access (Zero Trust), GitHub Actions |
 | AI services | Architecture notes | Claude with MCP connectors for agent workflows, ElevenLabs voice narration, Gemini image generation |
-| Languages | JavaScript (Node.js), Python, SQL | Same, plus TypeScript |
+| Languages | JavaScript (Node.js), TypeScript, Python, SQL | Same |
 | Delivery | | Scrum, XP, Kanban, and Infrastructure as Code (Terraform, AWS) |
 
 ## Repository map
@@ -63,6 +64,7 @@ automation-workflows/  sample n8n lead-intake workflow (webhook -> validate -> l
 database/              multi-tenant Postgres schema with forced row-level security, and a walk-through
 docs/                  role pages, purple-team runbook template, report template
 tools/                 scan_secrets.py, the pre-publish secret scanner used on this repo
+typescript/            typed Worker handler, webhook signature check, guardrail pipeline, rate limiter (+ tests)
 ```
 
 ## Architecture at a glance

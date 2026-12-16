@@ -2,12 +2,20 @@
   "name": "viper-ai-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Sanitized public portfolio: LLM guardrails, red-team evals, RAG hardening, automation and database samples. No dependencies.",
+  "description": "Sanitized public portfolio: LLM guardrails, red-team evals, RAG hardening, automation, database and typed TypeScript samples.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
+    "test:ts": "tsc -p typescript && node --test \"typescript/dist/test/*.test.js\"",
+    "typecheck": "tsc -p typescript --noEmit",
     "evals": "node red-team-evals/run_evals.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
   }
 }
