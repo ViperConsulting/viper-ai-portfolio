@@ -39,15 +39,15 @@ uses synthetic data only, and has its tests in the repo.
 |---|---|---|
 | LLM guardrails: prompt-injection screening, PII/secret redaction, output validation, cost caps | [guardrails/](guardrails/) | Website chat, voice and form intake |
 | Red-team evals with gates (precision/recall, false-positive rate) | [red-team-evals/](red-team-evals/) | Weekly purple-team suite in CI |
-| Threat hunting and detection scoring | [red-team-evals/purple/](red-team-evals/purple/) | Security event logs on our own sites |
+| Threat hunting, detection scoring and structured security events | [red-team-evals/purple/](red-team-evals/purple/), [guardrails/security-events.mjs](guardrails/security-events.mjs) | Security event logs on our own sites |
 | RAG hardening: sanitizing, provenance, tenant isolation, quarantine | [rag-hardening/](rag-hardening/) | Knowledge assistants |
 | Human-in-the-loop design and tamper-evident audit logs | [guardrails/audit-chain.mjs](guardrails/audit-chain.mjs), [architecture-notes/human-in-the-loop.md](architecture-notes/human-in-the-loop.md) | Review queues in our prototypes |
 | Threat modeling: OWASP Top 10 for LLM Applications, NIST AI RMF | [architecture-notes/](architecture-notes/) | Every AI build |
-| Workflow automation (n8n), webhooks, validation | [automation-workflows/](automation-workflows/) | Self-hosted n8n on Railway behind Cloudflare Access |
-| Postgres multi-tenancy with row-level security | [database/](database/) | Supabase (Postgres) in prototypes |
+| Workflow automation (n8n), webhooks, validation | [automation-workflows/](automation-workflows/), [n8n-code/lead-normalize.js](automation-workflows/n8n-code/lead-normalize.js) | Self-hosted n8n on Railway behind Cloudflare Access |
+| Postgres multi-tenancy with row-level security | [database/](database/), [typescript/src/pg-tenant.ts](typescript/src/pg-tenant.ts) | Supabase (Postgres) in prototypes |
 | Secret scanning and publish gates | [tools/scan_secrets.py](tools/scan_secrets.py) | Secret scan in CI |
 | TypeScript: typed Worker and guardrail samples | [typescript/](typescript/) | Next.js API routes, Cloudflare Workers, React (TSX) front ends |
-| Edge and cloud | [typescript/src/worker-handler.ts](typescript/src/worker-handler.ts), architecture notes | Cloudflare Workers, D1, Cloudflare Access (Zero Trust), GitHub Actions |
+| Edge and cloud: Workers, D1, uptime monitoring, retries and circuit breaking | [edge/](edge/), [typescript/src/worker-handler.ts](typescript/src/worker-handler.ts) | Cloudflare Workers, D1, Cloudflare Access (Zero Trust), GitHub Actions |
 | AI services | Architecture notes | Claude with MCP connectors for agent workflows, ElevenLabs voice narration, Gemini image generation |
 | Languages | JavaScript (Node.js), TypeScript, Python, SQL | Same |
 | Delivery | | Scrum, XP, Kanban, and Infrastructure as Code (Terraform, AWS) |
@@ -63,8 +63,9 @@ architecture-notes/    reference architecture (Mermaid), threat model (OWASP LLM
 automation-workflows/  sample n8n lead-intake workflow (webhook -> validate -> log -> notify) and a workflow linter
 database/              multi-tenant Postgres schema with forced row-level security, and a walk-through
 docs/                  role pages, purple-team runbook template, report template
+edge/                  Workers samples: uptime monitor (cron + D1), D1 query helpers, retry/backoff/circuit breaker
 tools/                 scan_secrets.py, the pre-publish secret scanner used on this repo
-typescript/            typed Worker handler, webhook signature check, guardrail pipeline, rate limiter (+ tests)
+typescript/            typed Worker handler, webhook signature check, guardrail pipeline, rate limiter, Postgres tenant transactions (+ tests)
 ```
 
 ## Architecture at a glance

@@ -1,6 +1,8 @@
-# Language statistics: count code, not prose or test data.
-*.md                      linguist-documentation
-docs/**                   linguist-documentation
-architecture-notes/**     linguist-documentation
-*.jsonl                   linguist-generated
-**/fixtures/**            linguist-generated
+# Language statistics: count the code explicitly; treat prose as documentation.
+*.js      linguist-detectable=true linguist-language=JavaScript
+*.mjs     linguist-detectable=true linguist-language=JavaScript
+*.ts      linguist-detectable=true linguist-language=TypeScript
+*.py      linguist-detectable=true
+*.sql     linguist-detectable=true
+*.md      linguist-documentation
+docs/**   linguist-documentation
