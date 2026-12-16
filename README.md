@@ -90,10 +90,12 @@ More detail: [architecture-notes/reference-architecture.md](architecture-notes/r
 
 ## Run the evals and tests
 
-Requirements: Node.js 20+ and Python 3.9+ with pytest. No install step, no network, no keys.
+Requirements: Node.js 20+ and Python 3.9+ with pytest. No install step, no network, no keys. Type-checking the
+TypeScript samples (`npm run typecheck`) needs `npm install` for TypeScript and the Node type definitions.
 
 ```bash
-node --test                                  # guardrails, eval harness, threat hunt, scoring, workflow lint
+node --test                                  # guardrails, security events, edge Workers, n8n code, evals, hunt, lint (70 tests)
+node --test "typescript/test/*.test.ts"       # TypeScript samples on Node 22.18+ (25 tests); or: npm run test:ts
 python -m pytest -q                          # redact(), eval harness, RAG hardening, schema checks, secret scanner
 python red-team-evals/run_evals.py           # human-readable eval report; exit 1 if a gate fails
 node red-team-evals/run_evals.mjs            # same cases against the Node guardrails
