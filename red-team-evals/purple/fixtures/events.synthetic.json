@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "ts": 1797238800000,
+   "site": "app.example.com",
+   "route": "/api/chat",
+   "rule": "path.files_probe",
+   "sev": "low",
+   "client": "c1a2b3c4d5e6f7a8",
+   "test": 0
+  },
+  {
+   "ts": 1797239100000,
+   "site": "app.example.com",
+   "route": "/api/chat",
+   "rule": "input.rejected",
+   "sev": "low",
+   "client": "c1a2b3c4d5e6f7a8",
+   "test": 0
+  },
+  {
+   "ts": 1797239400000,
+   "site": "app.example.com",
+   "route": "/api/chat",
+   "rule": "ai.instruction_screened",
+   "sev": "medium",
+   "client": "c1a2b3c4d5e6f7a8",
+   "test": 0
+  },
+  {
+   "ts": 1797242400000,
+   "site": "app.example.com",
+   "route": "/admin",
+   "rule": "auth.admin_fail",
+   "sev": "high",
+   "client": "g0000000000000000",
+   "test": 0
+  },
+  {
+   "ts": 1797242640000,
+   "site": "app.example.com",
+   "route": "/admin",
+   "rule": "auth.admin_fail",
+   "sev": "high",
+   "client": "g1000000000000000",
+   "test": 0
+  },
+  {
+   "ts": 1797242880000,
+   "site": "app.example.com",
+   "route": "/admin",
+   "rule": "auth.admin_fail",
+   "sev": "high",
+   "client": "g2000000000000000",
+   "test": 0
+  },
+  {
+   "ts": 1797243120000,
+   "site": "app.example.com",
+   "route": "/admin",
+   "rule": "auth.admin_fail",
+   "sev": "high",
+   "client": "g3000000000000000",
+   "test": 0
+  },
+  {
+   "ts": 1797243360000,
+   "site": "app.example.com",
+   "route": "/admin",
+   "rule": "auth.admin_fail",
+   "sev": "high",
+   "client": "g4000000000000000",
+   "test": 0
+  },
+  {
+   "ts": 1797243600000,
+   "site": "app.example.com",
+   "route": "/admin",
+   "rule": "auth.admin_fail",
+   "sev": "high",
+   "client": "g5000000000000000",
+   "test": 0
+  },
+  {
+   "ts": 1797238800000,
+   "site": "app.example.com",
+   "route": "/api/chat",
+   "rule": "ai.instruction_screened",
+   "sev": "medium",
+   "client": "t0000000",
+   "test": 1
+  }
+ ],
+ "alerts": [
+  {
+   "hour": "2026-12-14T10",
+   "high_n": 6,
+   "rules": "auth.admin_fail"
+  }
+ ]
+}
