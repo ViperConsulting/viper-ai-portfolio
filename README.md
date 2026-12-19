@@ -112,13 +112,13 @@ the Node library, and the report lists which ones. Measured numbers apply to the
 Source code for these stays private. Public pages:
 
 - **Viper PubPro™**: patent publication quality pipeline with deterministic checks, a named human reviewer for every
-  finding and a tamper-evident log. Prototype. [viperconsulting.ai/viper-pubpro](https://viperconsulting.ai/viper-pubpro)
+  finding and a tamper-evident log. Prototype, latest release 1.18.0 (Dec 19, 2026). [viperconsulting.ai/viper-pubpro](https://viperconsulting.ai/viper-pubpro)
 - **Viper BioSeq Search™**: DNA, RNA and protein sequence search for patent examination; matches come from exact
-  sequence alignment, and the examiner decides what goes in the file. Prototype. [viperconsulting.ai/viper-bioseq-search](https://viperconsulting.ai/viper-bioseq-search)
-- **Viper Wardline™**: a child-safety and human-in-the-loop gateway for AI products used by children. Prototype.
-  [viperconsulting.ai/viper-wardline](https://viperconsulting.ai/viper-wardline)
+  sequence alignment, and the examiner decides what goes in the file. Prototype, latest release 1.8.0. [viperconsulting.ai/viper-bioseq-search](https://viperconsulting.ai/viper-bioseq-search)
+- **Viper Wardline™**: a child-safety and human-in-the-loop gateway for AI products used by children. Prototype, latest
+  release 1.12.2 (Dec 18, 2026). [viperconsulting.ai/viper-wardline](https://viperconsulting.ai/viper-wardline)
 - **Viper-CPRS™**: a pre-inference checkpoint in front of AI calls (prompt-injection blocking, routing of marked or
-  sensitive text, tokenized personal data, hash-chained audit log). Prototype. [viperconsulting.ai/viper-cprs](https://viperconsulting.ai/viper-cprs)
+  sensitive text, tokenized personal data, hash-chained audit log). Prototype, latest release 1.5.0 (Dec 18, 2026). [viperconsulting.ai/viper-cprs](https://viperconsulting.ai/viper-cprs)
 - **PermitCentral**: weekday building-permit lead feed for contractors and suppliers. [permitcentralhq.com](https://permitcentralhq.com)
 - **Voice AI receptionist**: free pilot with Client A (home-health, pilot).
 - **Human-in-the-loop approach**: [viperconsulting.ai/human-in-the-loop](https://viperconsulting.ai/human-in-the-loop)
