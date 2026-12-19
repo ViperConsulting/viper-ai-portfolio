@@ -130,9 +130,10 @@ are low; that is why a person stays in the loop.
 
 - Earned: Certified TANDBERG Support Engineer (2004) · HIPAA Basics Certified (Stampwell, 2026) · Bloodborne Pathogen
   Certified (2026)
+- Legal AI certificates (2026): Harvey Academy: AI for Legal Basics · Harvey Academy: AI Analysis for Legal
+  Workflows · Thomson Reuters Legal Learning Hub: Legal AI Leader · LexisNexis AI Prompt Essentials
 - In progress: **PMP** · Claude Certified Architect · AWS Certified Solutions Architect – Associate · AWS Certified
-  Generative AI Developer – Professional · CompTIA Security+ · Harvey Academy: AI for Legal Basics · Harvey Academy: AI
-  Analysis for Legal Workflows · Thomson Reuters Legal AI Leader · LexisNexis AI Prompt Essentials
+  Generative AI Developer – Professional · CompTIA Security+
 - Book: *AI/ML Under The Hood: Learn And Make A Career Pivot* ([Amazon](https://www.amazon.com/dp/B0HVBGDNNR))
 
 ## Contact
